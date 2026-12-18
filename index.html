@@ -1,0 +1,1159 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINDY | Christmas Elf</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#a9323c;
+  --red-light:#c65a60;
+  --green:#193d31;
+  --green-light:#285846;
+  --cream:#f6f2e8;
+  --white:#fffdf8;
+  --gold:#cbb27e;
+  --text:#303b34;
+  --muted:#858b81;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  background:var(--cream);
+  color:var(--text);
+  font-family:'Gowun Dodum',sans-serif;
+  overflow-x:hidden;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font-family:inherit;
+}
+
+/* SNOW EFFECT */
+
+#snow {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+  overflow:hidden;
+}
+
+.snowflake {
+  position:absolute;
+  top:-20px;
+  color:white;
+  text-shadow:0 0 5px white;
+  animation:snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform:translate3d(35px,110vh,0) rotate(360deg);
+  }
+}
+
+/* HEADER */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(25,61,49,.97);
+  backdrop-filter:blur(12px);
+  color:white;
+  border-bottom:1px solid #ffffff20;
+}
+
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:15px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  letter-spacing:4px;
+}
+
+.logo small {
+  display:block;
+  font-family:'Gowun Dodum',sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--gold);
+  margin-top:3px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.nav-links a {
+  transition:.25s;
+  color:#f5f0e7;
+}
+
+.nav-links a:hover {
+  color:var(--gold);
+}
+
+.menu-button {
+  display:none;
+  border:1px solid #ffffff70;
+  color:white;
+  background:none;
+  padding:8px 13px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* COVER */
+
+.hero {
+  min-height:700px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(circle at 80% 35%,#3a614c 0%,transparent 42%),
+    linear-gradient(120deg,#122c24,#193d31 65%,#285744);
+  color:white;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:16px;
+  border:1px solid #cbb27e65;
+  z-index:4;
+  pointer-events:none;
+}
+
+.hero-content {
+  width:55%;
+  position:relative;
+  z-index:5;
+  padding:90px 0 90px 9%;
+}
+
+.hero-eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:5px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(75px,11vw,135px);
+  font-weight:500;
+  line-height:1;
+  letter-spacing:2px;
+  margin:25px 0 18px;
+}
+
+.hero-subtitle {
+  font-size:11px;
+  letter-spacing:3px;
+  line-height:2;
+  color:#e7d9bb;
+}
+
+.hero-description {
+  max-width:370px;
+  margin-top:35px;
+  font-size:14px;
+  line-height:2.1;
+  color:#e5e9e2;
+}
+
+.hero-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:28px;
+}
+
+.hero-tags span {
+  border:1px solid #ffffff70;
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* CHARACTER COVER IMAGE */
+
+.hero-character {
+  position:absolute;
+  right:1%;
+  bottom:0;
+  width:55%;
+  height:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:3;
+  pointer-events:none;
+}
+
+.hero-character img {
+  width:100%;
+  height:95%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 15px 30px #0005);
+}
+
+.scroll-indicator {
+  position:absolute;
+  bottom:27px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:6;
+  font-size:9px;
+  letter-spacing:4px;
+  color:#e9dfc9;
+  text-align:center;
+}
+
+.scroll-indicator::after {
+  content:"";
+  display:block;
+  width:1px;
+  height:30px;
+  background:var(--gold);
+  margin:10px auto 0;
+}
+
+/* COMMON SECTION */
+
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:0 28px;
+}
+
+section {
+  padding:100px 0;
+  border-bottom:1px solid #193d311c;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-heading small {
+  font-family:'Playfair Display',serif;
+  color:var(--red);
+  font-size:12px;
+  letter-spacing:4px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,46px);
+  font-weight:500;
+  color:var(--green);
+  margin:13px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* WORLD STORY */
+
+.story-box {
+  background:var(--white);
+  border:1px solid #e8dfce;
+  padding:clamp(25px,5vw,55px);
+  line-height:2.15;
+  font-size:14px;
+  box-shadow:0 15px 45px #193d310c;
+  position:relative;
+}
+
+.story-box::after {
+  content:"✦";
+  position:absolute;
+  top:20px;
+  right:25px;
+  color:var(--gold);
+  font-size:22px;
+}
+
+.story-box p {
+  margin-bottom:18px;
+}
+
+.story-box p:last-child {
+  margin-bottom:0;
+}
+
+.emphasis {
+  color:var(--red);
+  font-weight:bold;
+}
+
+/* PROFILE */
+
+.profile-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.profile-item {
+  background:var(--green);
+  color:white;
+  padding:25px;
+  min-height:115px;
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.profile-item:hover {
+  background:var(--green-light);
+  transform:translateY(-4px);
+}
+
+.profile-item::after {
+  content:"✧";
+  position:absolute;
+  right:12px;
+  bottom:-20px;
+  font-size:65px;
+  color:#ffffff12;
+}
+
+.profile-item small {
+  display:block;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+
+.profile-item strong {
+  font-size:17px;
+  font-weight:normal;
+}
+
+/* APPEARANCE */
+
+.appearance-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.appearance-image {
+  width:100%;
+  height:480px;
+  background:url('cindy-main.jpeg') center 35%/cover no-repeat;
+  box-shadow:0 15px 40px #193d3120;
+  position:relative;
+}
+
+.appearance-image::after {
+  content:"CINDY / CHRISTMAS 2026";
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  background:var(--green);
+  color:white;
+  padding:10px 15px;
+  font-family:'Playfair Display',serif;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.appearance-list {
+  list-style:none;
+}
+
+.appearance-list li {
+  padding:19px 0;
+  border-bottom:1px solid #193d3120;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.appearance-list b {
+  display:inline-block;
+  color:var(--red);
+  font-weight:normal;
+  margin-right:10px;
+}
+
+/* PERSONALITY */
+
+.personality-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.personality-card {
+  background:var(--white);
+  border:1px solid #e8dfce;
+  padding:30px;
+  transition:.3s;
+}
+
+.personality-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #193d3110;
+}
+
+.personality-number {
+  color:var(--red);
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+}
+
+.personality-card h3 {
+  color:var(--green);
+  font-size:19px;
+  margin:12px 0;
+}
+
+.personality-card p {
+  color:#667067;
+  font-size:13px;
+  line-height:2.1;
+}
+
+.quote-box {
+  background:var(--red);
+  color:white;
+  padding:30px;
+  margin-top:20px;
+  text-align:center;
+  font-size:19px;
+  line-height:1.8;
+}
+
+.quote-box small {
+  display:block;
+  color:#f3d9d5;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:10px;
+}
+
+/* SPECIAL FEATURE */
+
+.feature-box {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  background:var(--green);
+  color:white;
+  padding:32px;
+  margin-bottom:20px;
+}
+
+.feature-icon {
+  color:var(--gold);
+  font-size:42px;
+}
+
+.feature-box h3 {
+  font-size:19px;
+  font-weight:normal;
+  margin-bottom:10px;
+}
+
+.feature-box p {
+  font-size:13px;
+  line-height:2;
+  color:#dce6dc;
+}
+
+/* LIKES */
+
+.likes-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.like-card {
+  background:var(--white);
+  border:1px solid #e8dfce;
+  padding:32px;
+}
+
+.like-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin-bottom:18px;
+}
+
+.like-card.good h3 {
+  color:var(--red);
+}
+
+.like-card.bad h3 {
+  color:var(--green);
+}
+
+.like-card p {
+  font-size:13px;
+  line-height:2.1;
+  color:#667067;
+}
+
+.tag {
+  display:inline-block;
+  border:1px solid #ddd3c0;
+  border-radius:30px;
+  padding:7px 13px;
+  margin:15px 4px 0 0;
+  font-size:11px;
+  color:#647066;
+}
+
+.extra-info {
+  margin-top:20px;
+  background:#ebe6da;
+  padding:25px;
+  font-size:13px;
+  line-height:2.1;
+  color:#626d63;
+}
+
+.extra-info b {
+  color:var(--red);
+  font-weight:normal;
+  letter-spacing:1px;
+}
+
+/* FOOTER */
+
+footer {
+  background:#142f27;
+  color:white;
+  text-align:center;
+  padding:65px 20px;
+}
+
+footer h2 {
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:500;
+  letter-spacing:5px;
+}
+
+footer p {
+  margin-top:20px;
+  font-size:10px;
+  line-height:2.2;
+  letter-spacing:2px;
+  color:#b4c1b4;
+}
+
+/* TOP BUTTON */
+
+#topButton {
+  position:fixed;
+  bottom:23px;
+  right:23px;
+  z-index:45;
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:50%;
+  background:var(--red);
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  box-shadow:0 5px 20px #0002;
+}
+
+#topButton.visible {
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+
+  .nav {
+    padding:14px 18px;
+  }
+
+  .menu-button {
+    display:block;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:58px;
+    left:0;
+    right:0;
+    background:var(--green);
+    padding:25px;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .hero {
+    min-height:760px;
+    align-items:flex-start;
+  }
+
+  .hero-content {
+    width:100%;
+    padding:65px 9% 0;
+  }
+
+  .hero h1 {
+    font-size:83px;
+  }
+
+  .hero-description {
+    max-width:300px;
+    margin-top:20px;
+    font-size:12px;
+  }
+
+  .hero-subtitle {
+    font-size:9px;
+    letter-spacing:2px;
+  }
+
+  .hero-character {
+    width:100%;
+    height:57%;
+    right:0;
+    bottom:0;
+  }
+
+  .hero-character img {
+    height:100%;
+    object-position:center bottom;
+  }
+
+  .scroll-indicator {
+    display:none;
+  }
+
+  main {
+    padding:0 18px;
+  }
+
+  section {
+    padding:75px 0;
+  }
+
+  .profile-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .appearance-grid {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .appearance-image {
+    height:420px;
+    background-position:center 30%;
+  }
+
+  .personality-grid {
+    grid-template-columns:1fr;
+  }
+
+  .likes-grid {
+    grid-template-columns:1fr;
+  }
+
+  .feature-box {
+    padding:23px;
+    gap:15px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .snowflake {display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<!-- NAVIGATION -->
+
+<header>
+  <nav class="nav">
+
+    <a href="#home" class="logo">
+      CINDY
+      <small>CHRISTMAS ELF ARCHIVE</small>
+    </a>
+
+    <button class="menu-button" onclick="toggleMenu()">
+      MENU ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#world">WORLD</a>
+      <a href="#profile">PROFILE</a>
+      <a href="#appearance">APPEARANCE</a>
+      <a href="#personality">PERSONALITY</a>
+      <a href="#preferences">PREFERENCES</a>
+    </div>
+
+  </nav>
+</header>
+
+<!-- COVER -->
+
+<div class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="hero-eyebrow">
+      THE CHRISTMAS GIFT PROJECT · 2026
+    </div>
+
+    <h1>CINDY</h1>
+
+    <div class="hero-subtitle">
+      THE MOST IMPATIENT ELF<br>
+      IN THE NORTH POLE
+    </div>
+
+    <p class="hero-description">
+      착한 어른들에게도 선물을 전하는 특별한 크리스마스.
+      그리고 그 임무를 맡은, 세상에서 가장 까칠하고
+      뻔뻔한 엘프 신디.
+    </p>
+
+    <div class="hero-tags">
+      <span>ELF · 150 YEARS OLD</span>
+      <span>CHRISTMAS EVE</span>
+    </div>
+
+  </div>
+
+  <!-- CHARACTER IMAGE ON COVER -->
+
+  <div class="hero-character">
+    <img src="cindy-main.jpeg" alt="Cindy Christmas Elf">
+  </div>
+
+  <div class="scroll-indicator">
+    SCROLL TO DISCOVER
+  </div>
+
+</div>
+
+<main>
+
+<!-- WORLD -->
+
+<section id="world">
+
+  <div class="section-heading">
+    <small>01 / WORLD</small>
+    <h2>A New Christmas Rule</h2>
+    <p>올해부터, 선물은 아이들에게만 주어지지 않는다.</p>
+  </div>
+
+  <div class="story-box">
+
+    <p>
+      산타클로스와 그를 따르는 엘프들은 크리스마스마다
+      착한 아이들에게 선물을 나눠준다. 하지만 그 선물은
+      사실 공짜가 아니다. 여러 국가의 부모들이 납부한
+      세금이 지원금의 형태로 지급되고, 산타클로스와
+      엘프들은 그 지원금으로 생계를 이어 왔다.
+    </p>
+
+    <p>
+      그러나 해마다 아이들의 수는 줄어들고, 남아 있는
+      아이들 가운데서도 산타클로스가 보기에 착한 아이들은
+      점점 드물어졌다. 지원금이 끊길지도 모른다는
+      위기감을 느낀 산타클로스는 결국 새로운 계책을 내놓는다.
+    </p>
+
+    <p class="emphasis">
+      2026년 크리스마스이브부터, 선물의 대상을
+      착한 아이들뿐 아니라 착한 어른들에게까지 확대한다!
+    </p>
+
+    <p>
+      어른들에게 선물을 전달하는 임무는 엘프들이 직접 맡는다.
+      엘프는 대상자의 집을 방문해 선물을 건네고,
+      그 어른이 가장 원하는 소원 한 가지를 들어주어야 한다.
+      단, 소원은 어디까지나 현실적으로 실현 가능한 범위에 한한다.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile">
+
+  <div class="section-heading">
+    <small>02 / PROFILE</small>
+    <h2>Who Is Cindy?</h2>
+    <p>크리스마스 선물 배달 담당 엘프, 신디.</p>
+  </div>
+
+  <div class="profile-grid">
+
+    <div class="profile-item">
+      <small>NAME</small>
+      <strong>신디 · Cindy</strong>
+    </div>
+
+    <div class="profile-item">
+      <small>GENDER</small>
+      <strong>여성</strong>
+    </div>
+
+    <div class="profile-item">
+      <small>AGE</small>
+      <strong>150세</strong>
+    </div>
+
+    <div class="profile-item">
+      <small>APPEARANCE AGE</small>
+      <strong>27세</strong>
+    </div>
+
+    <div class="profile-item">
+      <small>SPECIES</small>
+      <strong>엘프 · Elf</strong>
+    </div>
+
+    <div class="profile-item">
+      <small>HEIGHT</small>
+      <strong>158 cm</strong>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- APPEARANCE -->
+
+<section id="appearance">
+
+  <div class="section-heading">
+    <small>03 / APPEARANCE</small>
+    <h2>Winter White</h2>
+    <p>눈 내린 겨울을 닮은, 새하얀 엘프.</p>
+  </div>
+
+  <div class="appearance-grid">
+
+    <div class="appearance-image"></div>
+
+    <ul class="appearance-list">
+
+      <li>
+        <b>HAIR</b>
+        눈처럼 새하얀 긴 생머리.
+      </li>
+
+      <li>
+        <b>EYES</b>
+        회색 눈동자와 붉은 동공.
+      </li>
+
+      <li>
+        <b>EARS</b>
+        엘프 특유의 길고 뾰족한 귀.
+      </li>
+
+      <li>
+        <b>STYLE</b>
+        붉은색과 흰색을 조합한 크리스마스 의상.
+      </li>
+
+      <li>
+        <b>FIRST IMPRESSION</b>
+        아름다운 외모와는 달리 어딘가 심상치 않은 분위기를 풍긴다.
+      </li>
+
+    </ul>
+
+  </div>
+
+</section>
+
+<!-- PERSONALITY -->
+
+<section id="personality">
+
+  <div class="section-heading">
+    <small>04 / PERSONALITY</small>
+    <h2>Pretty, Proud & Rude</h2>
+    <p>예쁜 얼굴에 그렇지 못한 성격. 신디를 설명하는 가장 간단한 문장.</p>
+  </div>
+
+  <div class="personality-grid">
+
+    <div class="personality-card">
+      <div class="personality-number">01</div>
+      <h3>까칠하고 불평이 많다</h3>
+      <p>
+        자신의 기준에 조금이라도 맞지 않으면 곧바로
+        툴툴대며 불평한다. 선물을 전달하러 방문한 집이
+        엉망이거나 인테리어가 구식이면 집주인에게
+        대놓고 험한 말을 할 정도. 집주인이 잠들어 있다면
+        메모지에 청소나 인테리어 교체를 요구하는
+        잔소리를 남기기도 한다.
+      </p>
+    </div>
+
+    <div class="personality-card">
+      <div class="personality-number">02</div>
+      <h3>뻔뻔하고 당당하다</h3>
+      <p>
+        자신의 행동을 좀처럼 잘못이라고 생각하지 않는다.
+        크리스마스이브에 선물을 전하려고 허락 없이
+        집에 들어갔다가 집주인과 마주쳐도 사과하기는커녕
+        되레 상대에게 시비를 걸 만큼 뻔뻔하다.
+      </p>
+    </div>
+
+    <div class="personality-card">
+      <div class="personality-number">03</div>
+      <h3>자기애가 넘친다</h3>
+      <p>
+        자신이 아름답다는 사실을 누구보다 잘 알고 있으며,
+        그것을 자랑스럽게 여긴다. 신디를 처음 만난 사람들은
+        이름은 잊더라도 그녀의 미모만큼은 잊지 못한다.
+        예쁘다는 칭찬을 들으면 겸손하게 부정하는 대신
+        “제가 좀 예쁘긴 하죠!”라고 당당하게 답한다.
+      </p>
+    </div>
+
+    <div class="personality-card">
+      <div class="personality-number">04</div>
+      <h3>입이 거칠고 험하다</h3>
+      <p>
+        욕설을 입에 달고 살며, 거친 표현도 아무렇지 않게
+        내뱉는다. 산타클로스가 오랫동안 말버릇을 고치려
+        애썼지만 별다른 성과가 없었고, 이제는 산타클로스마저
+        사실상 포기한 상태다.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="quote-box">
+    “제가 좀 예쁘긴 하죠!”
+    <small>— 신디, 외모 칭찬을 들었을 때</small>
+  </div>
+
+</section>
+
+<!-- PREFERENCES -->
+
+<section id="preferences">
+
+  <div class="section-heading">
+    <small>05 / LITTLE DETAILS</small>
+    <h2>Likes & Dislikes</h2>
+    <p>신디의 취향과 가까이할 때 알아두면 좋을 것들.</p>
+  </div>
+
+  <div class="feature-box">
+
+    <div class="feature-icon">✧</div>
+
+    <div>
+      <h3>예민한 엘프의 귀</h3>
+      <p>
+        신디는 귀가 무척 예민하다. 누군가 자신의 귀를 만지면
+        이상한 감각에 깜짝 놀라며 몹시 짜증을 낸다.
+        그러니 신디의 귀에는 함부로 손대지 않는 편이 좋다.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="likes-grid">
+
+    <div class="like-card good">
+
+      <h3>♡ Likes</h3>
+
+      <p>
+        신디가 좋아하는 것은 단 하나.
+        달콤하고 부드러운 딸기 생크림 케이크다.
+      </p>
+
+      <span class="tag">딸기</span>
+      <span class="tag">생크림</span>
+      <span class="tag">케이크</span>
+
+    </div>
+
+    <div class="like-card bad">
+
+      <h3>✕ Dislikes</h3>
+
+      <p>
+        신디는 동물을 좋아하지 않는다.
+        털이 있는 동물은 털이 사방에 날리는 점이 싫고,
+        털이 없는 동물은 징그럽다고 여긴다.
+        종류를 가리지 않고 동물 자체를 꺼리는 편이다.
+      </p>
+
+      <span class="tag">고양이</span>
+      <span class="tag">강아지</span>
+      <span class="tag">새</span>
+      <span class="tag">파충류</span>
+      <span class="tag">양서류</span>
+      <span class="tag">물고기</span>
+
+    </div>
+
+  </div>
+
+  <div class="extra-info">
+
+    <b>HUMANS</b><br>
+    인간에게도 호의적이지 않다. 인간과 관련해
+    좋지 않은 기억을 가지고 있기 때문이다.
+
+    <br><br>
+
+    <b>ROMANCE</b><br>
+    연애나 짝짓기와 관련된 행위를 매우 혐오한다.
+    극단적인 혼전순결주의자로, 인간들이 하는 그런 일에는
+    관심이 없다고 단호하게 선을 긋는다.
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>MERRY CHRISTMAS</h2>
+
+  <p>
+    CINDY · CHRISTMAS ELF ARCHIVE<br>
+    EST. 2026 / NORTH POLE
+  </p>
+
+</footer>
+
+<button id="topButton" onclick="goTop()">↑</button>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+/* TOP BUTTON */
+
+const topButton = document.getElementById('topButton');
+
+window.addEventListener('scroll', () => {
+  topButton.classList.toggle('visible', window.scrollY > 400);
+});
+
+function goTop() {
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+}
+
+/* SNOW ANIMATION */
+
+const snowContainer = document.getElementById('snow');
+
+for(let i=0; i<35; i++) {
+
+  const snow = document.createElement('span');
+
+  snow.className = 'snowflake';
+  snow.textContent = '❄';
+
+  snow.style.left = Math.random()*100 + '%';
+  snow.style.fontSize = (7+Math.random()*11) + 'px';
+  snow.style.opacity = 0.3 + Math.random()*0.6;
+  snow.style.animationDuration = (8+Math.random()*14) + 's';
+  snow.style.animationDelay = (-Math.random()*20) + 's';
+
+  snowContainer.appendChild(snow);
+
+}
+
+</script>
+
+</body>
+</html>
